@@ -1,0 +1,40 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+//   output   = "../generated/prisma"    estava incorreto (isso foi geardo automaticamente pelo prisma)
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:../dev.db"
+}
+
+model Usuario {
+  id        Int      @id @default(autoincrement())
+  name      String?
+  email     String   @unique
+  password  String
+  cpf       String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  postagens Postagem[]
+}
+
+model Postagem {
+  id          Int      @id @default(autoincrement())
+  titulo      String
+  descricao   String? 
+  imagemUrl   String   // (ex: "foto1.jpg")
+  likes       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  autorId     Int
+  autor       Usuario  @relation(fields: [autorId], references: [id])
+}

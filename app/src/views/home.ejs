@@ -1,0 +1,46 @@
+<header style="padding: 20px; border-bottom: 1px solid #ccc; display: flex; justify-content: space-between;">
+    <div>
+        <a href="/">Home</a>
+        <a href="/?sort=date">Mais Recentes</a> | 
+        <a href="/?sort=likes">Mais Curtidos</a>
+    </div>
+    <div>
+        <% if (user) { %>
+            Olá, <%= user.name %>! 
+            <a href="/publish">Postar</a> | 
+            <a href="/logout">Sair</a>
+        <% } else { %>
+            <a href="/login">Login</a> | <a href="/signup">Criar Conta</a>
+        <% } %>
+    </div>
+</header>
+
+<main style="padding: 20px;">
+    <h1>Feed</h1>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+        <% images.forEach(post => { %>
+            <div style="border: 1px solid #eee; padding: 10px; border-radius: 8px;">
+                <img src="/uploads/<%= post.imagemUrl %>" style="width: 100%; height: 300px; object-fit: cover; border-radius: 8px;">
+                <h3><%= post.titulo %></h3>
+                <p><%= post.descricao %></p>
+                <small>Por: <%= post.autor.name %></small>
+                
+                <div style="margin-top: 10px; display: flex; justify-content: space-between;">
+                    <span>❤️ <%= post.likes %> likes</span>
+                    <form action="/post/<%= post.id %>/like?page=<%= page %>&sort=<%= sort %>" method="POST" style="margin: 0;">
+                        <button type="submit">Curtir</button>
+                    </form>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+
+    <div style="margin-top: 20px; text-align: center;">
+        <% if (page > 1) { %>
+            <a href="/?page=<%= page - 1 %>&sort=<%= sort %>">Anterior</a>
+        <% } %>
+        <span>Página <%= page %></span>
+        <a href="/?page=<%= page + 1 %>&sort=<%= sort %>">Próxima</a>
+    </div>
+</main>
